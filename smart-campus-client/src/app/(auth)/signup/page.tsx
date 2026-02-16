@@ -14,7 +14,7 @@ export default function SignupPage() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [role, setRole] = useState<"student" | "faculty" | "admin">("student");
+    const [role, setRole] = useState<"student" | "faculty" | "admin">("admin");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const router = useRouter();
@@ -78,10 +78,10 @@ export default function SignupPage() {
                 <div className="w-full max-w-md space-y-8">
                     <div className="text-center lg:text-left">
                         <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-                            Create an account
+                            Create Admin Account
                         </h2>
                         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                            Enter your details to get started.
+                            Register your institute/department.
                         </p>
                     </div>
 
@@ -120,24 +120,8 @@ export default function SignupPage() {
                             />
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">I am a:</label>
-                            <div className="grid grid-cols-3 gap-2">
-                                {['student', 'faculty', 'admin'].map((r) => (
-                                    <button
-                                        key={r}
-                                        type="button"
-                                        onClick={() => setRole(r as any)}
-                                        className={cn(
-                                            "flex items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                                            role === r ? "bg-indigo-600 text-white hover:bg-indigo-700 border-indigo-600" : "bg-transparent text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-800"
-                                        )}
-                                    >
-                                        {r.charAt(0).toUpperCase() + r.slice(1)}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        {/* Role locked to Admin */}
+                        <input type="hidden" value="admin" />
 
                         {error && (
                             <div className="text-sm text-red-500 bg-red-50 dark:bg-red-900/20 p-2 rounded">
@@ -151,7 +135,7 @@ export default function SignupPage() {
                             className="inline-flex w-full items-center justify-center rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-700 disabled:pointer-events-none disabled:opacity-50"
                         >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Create Account
+                            Register Institute
                         </button>
                     </form>
 

@@ -4,9 +4,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
 import { cn } from "@/lib/utils";
 import { Loader2, Lock, Mail, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -23,13 +25,16 @@ export default function LoginPage() {
         try {
             // For demo purposes, we're just signing in.
             // Real RBAC would happen in middleware/after login check.
-            await signInWithEmailAndPassword(auth, email, password);
-            // Redirect based on email for demo if claims aren't set up
-            if (email.includes("admin")) {
-                router.push("/admin");
-            } else if (email.includes("faculty")) {
-                router.push("/faculty");
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+
+            // Fetch user role from Firestore
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists()) {
+                const role = userDoc.data().role;
+                router.push(`/${role}`);
             } else {
+                // Fallback for demo or edge cases
                 router.push("/student");
             }
         } catch (err: any) {
@@ -123,6 +128,13 @@ export default function LoginPage() {
                             Sign In
                         </button>
                     </form>
+
+                    <div className="text-center text-sm">
+                        Don&apos;t have an account?{" "}
+                        <Link href="/signup" className="font-medium text-indigo-600 hover:text-indigo-500 hover:underline">
+                            Sign up
+                        </Link>
+                    </div>
 
                     <div className="px-8 text-center text-xs text-zinc-500">
                         By clicking continue, you agree to our{" "}
